@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/main.css?v=20261214-1">
   <link rel="stylesheet" href="../assets/css/survey-camp.css?v=20261214-2">
+  <link rel="stylesheet" href="../assets/css/steel-building.css?v=20261214-3">
   <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
   <script src="../assets/js/site-data.js?v=20261214-1" defer></script>
   <script src="../assets/js/main.js?v=20261214-1" defer></script>
@@ -52,12 +53,14 @@
           <p class="eyebrow">Entry 10 · Construction Management · Cost Estimating</p>
           <h1 class="sc-title">BIM Quantity Takeoff &amp; Cost Estimation</h1>
           <dl class="sc-meta">
+            <div><dt>Course</dt><dd>CIV280</dd></div>
             <div><dt>Date</dt><dd>October 2025</dd></div>
-            <div><dt>Type</dt><dd>Construction Management · Cost Estimating</dd></div>
+            <div><dt>Team</dt><dd>Group of four</dd></div>
             <div><dt>Software</dt><dd>Revit, RSMeans, Excel</dd></div>
+            <div><dt>Cost data</dt><dd>RSMeans Online 2018</dd></div>
           </dl>
           <figure class="sc-cover">
-            <div class="media media--contain" data-label="Cover image"><img src="../assets/img/projects/bim-cost-estimation/cover.png" alt="Revit wall schedule with areas, unit costs and totals" fetchpriority="high" decoding="async"></div>
+            <div class="media" data-label="Cover image"><img src="../assets/img/projects/bim-cost-estimation/cover.png?v=2" alt="Bar chart of the construction cost estimate: walls $33,319, floors $8,201, doors $6,256 and windows $3,938, for a total of $51,715" fetchpriority="high" decoding="async"></div>
           </figure>
         </div>
       </header>
@@ -69,6 +72,109 @@
             <div class="sc-author">
               <p>This project involved developing a defensible construction cost estimate for a residential building using Revit, RSMeans, and Excel. Starting from a BIM model, the project required identifying modeled building systems and materials, determining appropriate estimating methods, extracting quantities, integrating cost data, and consolidating the results into a project-level estimate.</p>
               <p>The work covered walls, floors, doors, windows, and a concrete roof system, with an emphasis on maintaining consistency between the building model and the final cost estimate.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="takeoff">
+          <div class="sc-wrap">
+            <p class="sc-label">02 — Takeoff</p>
+            <h2 class="sc-h2">Reading the Revit Model</h2>
+            <p class="sc-lead">Every wall, floor and roof type in the Revit model was broken down layer by layer, so each material could be priced on its own or as part of an assembly.</p>
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Model elements</h3>
+                <p>The house has six wall types, five floor finishes over a concrete slab on metal deck, five door types, three window sizes and a 30° concrete warm roof.</p>
+                <p>For each type, the layer functions, materials and thicknesses were recorded from Revit, along with lengths, areas, volumes and counts. Air gaps and zero-thickness membranes were noted so they could be priced correctly or left out.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Wall build-ups</h3>
+                <p><strong>North and south walls:</strong> brick veneer, an air gap and rigid insulation over 220 mm concrete masonry units, finished in gypsum board, or ceramic tile in the bathroom.</p>
+                <p><strong>East and west walls:</strong> concrete masonry units, an air gap, an air barrier and plywood sheathing over a 150 mm metal stud wall with a vapour retarder.</p>
+                <p><strong>Interior walls:</strong> 100 mm metal studs with gypsum board on both sides, or ceramic tile on the bathroom side.</p>
+              </div>
+            </div>
+            <div class="st-pair st-split">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Revit layers" style="aspect-ratio:853/179"><img src="../assets/img/projects/bim-cost-estimation/layers-ns-exterior-wall.png" alt="Revit layer table for the north and south exterior wall" loading="lazy" decoding="async"></div><figcaption>North and south exterior wall</figcaption></figure>
+              <figure class="sc-fig"><div class="media media--contain" data-label="Revit layers" style="aspect-ratio:847/217"><img src="../assets/img/projects/bim-cost-estimation/layers-we-exterior-wall.png" alt="Revit layer table for the east and west exterior wall" loading="lazy" decoding="async"></div><figcaption>East and west exterior wall</figcaption></figure>
+              <figure class="sc-fig"><div class="media media--contain" data-label="Revit layers" style="aspect-ratio:848/199"><img src="../assets/img/projects/bim-cost-estimation/layers-roof.png" alt="Revit layer table for the concrete warm roof" loading="lazy" decoding="async"></div><figcaption>Concrete warm roof</figcaption></figure>
+              <figure class="sc-fig"><div class="media media--contain" data-label="Revit layers" style="aspect-ratio:848/144"><img src="../assets/img/projects/bim-cost-estimation/layers-floor-slab.png" alt="Revit layer table for the 160 mm concrete slab on 50 mm metal deck" loading="lazy" decoding="async"></div><figcaption>Concrete slab on metal deck</figcaption></figure>
+            </div>
+            <div class="st-table-wrap st-table-wrap--fit"><table class="st-table"><caption>Quantities taken from the model</caption><thead><tr><th scope="col">Element</th><th scope="col">Quantity</th></tr></thead><tbody><tr><td>Interior walls (standard and bathroom)</td><td>59.97 m² and 10.87 m²</td></tr><tr><td>North and south exterior walls (standard and bathroom)</td><td>40.72 m² and 5.94 m²</td></tr><tr><td>East and west exterior walls (standard and bathroom)</td><td>39.48 m² and 7.30 m²</td></tr><tr><td>Concrete slab on metal deck</td><td>68.91 m²</td></tr><tr><td>Floor finishes: oak, carpet, vinyl tile, ceramic tile</td><td>21.15, 17.91, 8.52 and 3.55 m²</td></tr><tr><td>Doors and windows</td><td>8 doors and 5 windows</td></tr><tr><td>Roof</td><td>79.96 m² at a 30° slope</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="costing">
+          <div class="sc-wrap">
+            <p class="sc-label">03 — Costing</p>
+            <h2 class="sc-h2">Pricing with RSMeans</h2>
+            <p class="sc-lead">Each layer was matched to an RSMeans Online (2018) item using national average costs for new residential construction, taking the total bare cost, which includes labour, materials and installation.</p>
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Unit or assembly</h3>
+                <p>A decision matrix recorded, for every layer, whether it was priced as a single <strong>unit</strong> item or was already <strong>covered by an assembly</strong>. For example, the masonry and brick veneer assemblies include everything needed to build them, and the floor slab system includes the metal deck, so those layers were not priced twice.</p>
+                <p>Air layers carry no cost and were left out.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Closest match</h3>
+                <p>Where RSMeans had no exact item, the closest one was chosen and the reason recorded. The 72″ × 36″ window was priced as a 5′ × 4′ unit, the 20″ pantry door as a standard 2′-0″ door, and the mosaic bathroom floor as glazed ceramic tile.</p>
+                <p>Material choices were set to suit Toronto, such as rigid fiberglass insulation, the most common type there.</p>
+              </div>
+            </div>
+            <div class="st-table-wrap st-table-wrap--fit"><table class="st-table"><caption>Selected RSMeans items</caption><thead><tr><th scope="col">Layer or item</th><th scope="col">RSMeans item</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>Concrete masonry units</td><td>8″ concrete block wall, assembly</td><td>$19.44 / SF</td></tr><tr><td>Brick</td><td>Common brick veneer system, assembly</td><td>$15.38 / SF</td></tr><tr><td>Concrete slab and metal deck</td><td>Floor slab system, 6″ slab, assembly</td><td>$5.06 / SF</td></tr><tr><td>Ceramic wall tile</td><td>Interior thin set, 12″ × 12″</td><td>$7.65 / SF</td></tr><tr><td>Oak flooring</td><td>Oak parquetry, plain pattern, 13/16″</td><td>$13.60 / SF</td></tr><tr><td>Metal studs</td><td>Non-load-bearing partition, 25 gauge</td><td>$0.91 / SF</td></tr><tr><td>Gypsum board</td><td>Standard ½″, no finish</td><td>$0.62 / SF</td></tr><tr><td>Windows</td><td>Wood sliding, vinyl clad, double glazed</td><td>$653 to $951 each</td></tr><tr><td>Doors</td><td>Wood flush and bypass closet doors</td><td>$95 to $1,022 each</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="estimate">
+          <div class="sc-wrap">
+            <p class="sc-label">04 — Estimate</p>
+            <h2 class="sc-h2">The Cost Estimate</h2>
+            <p class="sc-lead">The layer costs were summed into a cost per square metre for each type, multiplied by the model quantities, and rolled up into a trade summary in Excel.</p>
+            <div class="st-table-wrap"><table class="st-table"><caption>Trade summary</caption><thead><tr><th scope="col">Division</th><th scope="col">Subtotal</th><th scope="col">Share</th></tr></thead><tbody><tr><td>Walls</td><td>$33,319</td><td>64%</td></tr><tr><td>Floors</td><td>$8,201</td><td>16%</td></tr><tr><td>Doors</td><td>$6,256</td><td>12%</td></tr><tr><td>Windows</td><td>$3,938</td><td>8%</td></tr><tr class="is-governing"><td>Total</td><td>$51,715</td><td>100%</td></tr></tbody></table></div>
+            <p class="st-note">RSMeans 2018 national average costs, about $750 per m² over the 68.9 m² floor area.</p>
+            <div class="sc-text">
+              <h3>Where the cost sits</h3>
+              <p>The exterior walls dominate. The north and south walls alone are about 30% of the total, at roughly $389 per m² for the brick and masonry build-up, and the east and west walls add another 19%. Of the floors, the oak flooring in the common areas and the concrete slab are the largest items.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="considerations">
+          <div class="sc-wrap">
+            <p class="sc-label">05 — Discussion</p>
+            <h2 class="sc-h2">Practical Considerations</h2>
+
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Unit vs assembly pricing</h3>
+                <p>Unit pricing gives more control: each item can be changed on its own and traced back to its source. But it takes more work, and it can double count when a component is also inside an assembly. Assemblies are faster and suit early design, but hide where the cost comes from and may not match what the model actually shows.</p>
+                <h3>Bringing 2018 costs to 2025</h3>
+                <p>The 2018 costs would be escalated with a construction cost index, such as Statistics Canada’s Building Construction Price Index for Toronto, by multiplying each cost by the ratio of the 2025 and 2018 index values. Those indices are broad averages, so the result should be checked against current supplier quotes.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Limits of RSMeans</h3>
+                <p>Even adjusted for place and time, RSMeans costs are not universal. Productivity depends on site conditions and crews, and prices depend on supplier contracts and freight. Quotes from local trades and a company’s own historical cost data help calibrate the estimate.</p>
+                <h3>Value engineering</h3>
+                <p><strong>Luxury vinyl tile instead of ceramic tile</strong> in dry areas saves about $40 per m², and installs faster, but is less durable and can deform in heat.</p>
+                <p><strong>Fibre-cement siding instead of brick veneer</strong> saves about $110 per m² and reduces weight, but gives up brick’s appearance and thermal mass.</p>
+              </div>
+            </div>
+            <div class="sc-author">
+              <p class="sc-subhead">My contribution</p>
+              <p>This was a group project of four. I was involved in every stage: the quantity takeoff from the Revit model, the RSMeans decision matrix and costing, the Excel material schedules and trade summary, and the practical considerations.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="skills">
+          <div class="sc-wrap">
+            <p class="sc-label">06 — Skills</p>
+            <h2 class="sc-h2">Skills Demonstrated</h2>
+
+            <div class="sc-skills">
+              <div><h3>Estimating</h3><ul><li>Quantity takeoff</li><li>Unit and assembly pricing</li><li>Trade summaries</li></ul></div>
+              <div><h3>Software</h3><ul><li>Autodesk Revit</li><li>RSMeans Online</li><li>Microsoft Excel</li></ul></div>
+              <div><h3>Judgment</h3><ul><li>Matching model to cost data</li><li>Cost escalation</li><li>Value engineering</li></ul></div>
             </div>
           </div>
         </section>

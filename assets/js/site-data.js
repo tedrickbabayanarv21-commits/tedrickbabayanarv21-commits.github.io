@@ -189,8 +189,8 @@ window.ENTRIES = [
     year: "October 2025",
     type: "Construction Management · Cost Estimating",
     url: "projects/bim-cost-estimation.html",
-    cover: "assets/img/projects/bim-cost-estimation/cover.png",
-    coverAlt: "Revit wall schedule with areas, unit costs and totals",
+    cover: "assets/img/projects/bim-cost-estimation/cover.png?v=2",
+    coverAlt: "Bar chart of the construction cost estimate: walls $33,319, floors $8,201, doors $6,256 and windows $3,938, for a total of $51,715",
     coverContain: true,
     summary: "This project involved developing a defensible construction cost estimate for a residential building using Revit, RSMeans, and Excel.",
     facts: [

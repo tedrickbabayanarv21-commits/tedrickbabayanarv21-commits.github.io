@@ -148,3 +148,7 @@ body[data-entry="steel-building"] .lightbox__stage.is-actual img { justify-self:
 .st-strip--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .st-strip--5 .sc-thumb .media { aspect-ratio: 1 / 1; }
 @media (max-width: 760px) { .st-strip--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Spacing for a heading after text, and text after a table */
+.sc-text p + h3 { margin-top: 1.75rem; }
+.st-table-wrap + .sc-text, .st-note + .sc-text { margin-top: clamp(2rem, 1.6rem + 1.25vw, 2.875rem); }
