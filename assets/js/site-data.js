@@ -35,8 +35,27 @@ window.ENTRIES = [
     facts: ["Truss redesign", "Member design", "ETABS verification", "Brace connection C3"]
   },
   {
-    id: "survey-camp",
+    id: "tsf-seepage-analysis",
     number: "02",
+    published: true,
+    title: "Tailings Storage Facility Seepage Analysis",
+    context: "CME321 — Geotechnical Engineering I",
+    year: "October 2026",
+    type: "Geotechnical Engineering · Numerical Modelling",
+    url: "projects/tsf-seepage-analysis.html",
+    cover: "assets/img/projects/tsf-seepage-analysis/cover.png",
+    coverAlt: "Slide2 total head contours and flow lines through the tailings, starter dyke and foundation",
+    coverContain: true,
+    summary: "A finite element seepage model of an upstream tailings dam in Rocscience Slide2, used to set how far the tailings pond must stay from the dam face to keep the face dry.",
+    facts: [
+      "Rocscience Slide2",
+      "Finite element seepage",
+      "Design optimization"
+    ]
+  },
+  {
+    id: "survey-camp",
+    number: "03",
     published: true,
     title: "Engineering Survey Camp",
     context: "CME358 — Civil and Mineral Practicals",
@@ -50,7 +69,7 @@ window.ENTRIES = [
   },
   {
     id: "danube-water-balance",
-    number: "03",
+    number: "04",
     published: true,
     title: "Danube River Basin Water Balance Analysis",
     context: "Danube River Basin, Europe",
@@ -69,7 +88,7 @@ window.ENTRIES = [
   },
   {
     id: "don-river-hec-hms",
-    number: "04",
+    number: "05",
     published: true,
     title: "Don River Watershed Hydrological Modelling",
     context: "Toronto, Ontario",
@@ -88,7 +107,7 @@ window.ENTRIES = [
   },
   {
     id: "toronto-precipitation",
-    number: "05",
+    number: "06",
     published: true,
     title: "Spatial Precipitation Analysis",
     context: "Toronto, Ontario",
@@ -107,7 +126,7 @@ window.ENTRIES = [
   },
   {
     id: "kledo-creek-watershed",
-    number: "06",
+    number: "07",
     published: true,
     title: "Kledo Creek Watershed Delineation",
     context: "Kledo Creek, British Columbia",
@@ -126,7 +145,7 @@ window.ENTRIES = [
   },
   {
     id: "ttc-operating-speed",
-    number: "07",
+    number: "08",
     published: true,
     title: "TTC Transit Operating Speed Analysis",
     context: "Toronto, Ontario",
@@ -145,7 +164,7 @@ window.ENTRIES = [
   },
   {
     id: "construction-ergonomics",
-    number: "08",
+    number: "09",
     published: true,
     title: "Construction Ergonomic Risk Assessment Using Motion Capture",
     context: "Toronto, Ontario",
@@ -164,7 +183,7 @@ window.ENTRIES = [
   },
   {
     id: "port-credit-go-parking",
-    number: "09",
+    number: "10",
     published: true,
     title: "Port Credit GO Parking Expansion",
     context: "Mississauga, Ontario",
@@ -182,7 +201,7 @@ window.ENTRIES = [
   },
   {
     id: "vancouver-urban-metabolism",
-    number: "10",
+    number: "11",
     published: true,
     title: "Urban Metabolism Analysis & Infrastructure Improvements — Vancouver",
     context: "Vancouver, British Columbia",
@@ -201,7 +220,7 @@ window.ENTRIES = [
   },
   {
     id: "bim-cost-estimation",
-    number: "11",
+    number: "12",
     published: true,
     title: "BIM Quantity Takeoff & Cost Estimation",
     context: "Revit · RSMeans · Excel",
@@ -220,7 +239,7 @@ window.ENTRIES = [
   },
   {
     id: "geological-modelling",
-    number: "12",
+    number: "13",
     published: true,
     title: "3D Geological Modelling & Structural Interpretation",
     context: "Visible Geology",
@@ -239,7 +258,7 @@ window.ENTRIES = [
   },
   {
     id: "scadding-court-garden",
-    number: "13",
+    number: "14",
     published: true,
     title: "Scadding Court Community Centre Agricultural Beautification",
     context: "Toronto, Ontario",
@@ -258,7 +277,7 @@ window.ENTRIES = [
   },
   {
     id: "bahen-courtyard-food",
-    number: "14",
+    number: "15",
     published: true,
     title: "Bahen Courtyard Sustainable Food Access",
     context: "Toronto, Ontario",

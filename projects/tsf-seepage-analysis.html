@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tailings Storage Facility Seepage Analysis | Tedrick Babayanarv</title>
+  <meta name="description" content="A finite element seepage model of an upstream tailings dam in Rocscience Slide2, used to set how far the tailings pond must stay from the dam face to keep the face dry.">
+  <meta name="author" content="Tedrick Babayanarv">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tailings Storage Facility Seepage Analysis | Tedrick Babayanarv">
+  <meta property="og:description" content="A finite element seepage model of an upstream tailings dam in Rocscience Slide2, used to set how far the tailings pond must stay from the dam face to keep the face dry.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261214-1">
+  <link rel="stylesheet" href="../assets/css/survey-camp.css?v=20261214-2">
+  <link rel="stylesheet" href="../assets/css/steel-building.css?v=20261214-4">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+  <script src="../assets/js/site-data.js?v=20261214-4" defer></script>
+  <script src="../assets/js/main.js?v=20261214-1" defer></script>
+</head>
+<body id="top" data-root="../" data-entry="tsf-seepage-analysis">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="Tedrick Babayanarv, home">
+        <span class="brand__name">Tedrick Babayanarv</span>
+        <span class="brand__tag">Civil Engineering<span class="brand__tag-extra"> · University of Toronto</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>Menu</button>
+        <ul class="nav__list" id="nav-menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="sc">
+      <header class="sc-hero">
+        <div class="sc-wrap">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="../projects.html">Projects &amp; Experiences</a><span aria-hidden="true">/</span><span aria-current="page">Entry 02</span>
+          </nav>
+          <p class="eyebrow">Entry 02 · Geotechnical Engineering · Numerical Modelling</p>
+          <h1 class="sc-title">Tailings Storage Facility Seepage Analysis</h1>
+          <dl class="sc-meta">
+            <div><dt>Course</dt><dd>CME321 — Geotechnical Engineering I</dd></div>
+            <div><dt>Date</dt><dd>October 2026</dd></div>
+            <div><dt>Type</dt><dd>Individual design project</dd></div>
+            <div><dt>Software</dt><dd>Rocscience Slide2</dd></div>
+            <div><dt>Focus</dt><dd>Seepage and pond setback</dd></div>
+          </dl>
+          <figure class="sc-cover sc-cover--graphic">
+            <div class="media" data-label="Cover image"><img src="../assets/img/projects/tsf-seepage-analysis/cover.png" alt="Slide2 total head contours and flow lines through the tailings, starter dyke and foundation, with the phreatic surface" fetchpriority="high" decoding="async"></div>
+          </figure>
+        </div>
+      </header>
+
+        <section class="sc-section reveal" id="introduction">
+          <div class="sc-wrap">
+            <p class="sc-label">01 — Introduction</p>
+            <h2 class="sc-h2">About the Project</h2>
+            <div class="sc-author">
+              <p>Tailings storage facilities hold the fine waste left over from mining, deposited as a slurry behind a dam. Where the water pond sits on the tailings beach controls how high water rises inside the dam, and so whether its downstream face stays dry.</p>
+              <p>I built a two-dimensional finite element seepage model of an upstream tailings dam in Rocscience Slide2 and moved the pond iteratively until the phreatic surface met a clearance criterion near the starter dyke. From the final model I produced the flow net, the seepage discharge used to size return-water pumps, and the effective stress just downstream of the dyke.</p>
+              <p>The facility is a hypothetical design case set by the course, and the recommendation is written for a notional mine operator.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="facility">
+          <div class="sc-wrap">
+            <p class="sc-label">02 — Facility</p>
+            <h2 class="sc-h2">Facility Geometry and Materials</h2>
+            <p class="sc-lead">The model follows a standard upstream tailings dam: a starter dyke built first, with tailings deposited behind it and raised in later lifts.</p>
+            <figure class="st-wide"><div class="media media--contain" data-label="Course brief"><img src="../assets/img/projects/tsf-seepage-analysis/tsf-section.png" alt="Cross-section of the tailings facility showing the pond, tailings beach, 5H:1V raised slope, starter dyke with points A and B, the 20 m foundation and bedrock, with the pond setback marked by a question mark" loading="lazy" decoding="async"></div><figcaption>Facility section from the course brief. The question mark is the pond setback to be designed.</figcaption></figure>
+            <div class="sc-row">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Course brief"><img src="../assets/img/projects/tsf-seepage-analysis/starter-dyke.png" alt="Starter dyke detail with an 11 m crest, 51 m base, 14 m clay core base, 2H:1V downstream slope, and points A and B" loading="lazy" decoding="async"></div><figcaption>Starter dyke detail from the course brief, with monitoring points A and B.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Geometry</h3>
+                <p><strong>Tailings:</strong> deposited to 30 m above the foundation, with a 2H:1V initial upstream slope, a 5H:1V raised slope and a beach falling 1% away from the dam.</p>
+                <p><strong>Starter dyke:</strong> 10 m high, with an 11 m crest and a 51 m base. A low-permeability clay core controls seepage, inside a sand and gravel shell that gives it strength.</p>
+                <p><strong>Foundation:</strong> 20 m of silty sand over impermeable bedrock.</p>
+                <p><strong>Monitoring points:</strong> A sits on the tailings slope 11.5 m upstream of the dyke crest; B is 1 m downstream of the dyke toe and 1 m deep.</p>
+              </div>
+            </div>
+            <div class="st-table-wrap st-table-wrap--fit"><table class="st-table"><caption>Material properties</caption><thead><tr><th scope="col">Material</th><th scope="col">Hydraulic conductivity (m/s)</th><th scope="col">Unit weight (kN/m³)</th></tr></thead><tbody><tr><td>Silty sand foundation</td><td>1 × 10⁻⁵</td><td>19</td></tr><tr><td>Clay core</td><td>1 × 10⁻⁸</td><td>19</td></tr><tr><td>Sand and gravel shell</td><td>1 × 10⁻³</td><td>20</td></tr><tr><td>Tailings</td><td>2 × 10⁻⁴</td><td>19</td></tr><tr><td>Bedrock</td><td>Impermeable</td><td>26</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="model">
+          <div class="sc-wrap">
+            <p class="sc-label">03 — Model</p>
+            <h2 class="sc-h2">Finite Element Seepage Model</h2>
+            <p class="sc-lead">The geometry, material zones and hydraulic properties were set up in Slide2 and solved as a steady-state finite element groundwater analysis.</p>
+            <div class="sc-row">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Slide2 model"><img src="../assets/img/projects/tsf-seepage-analysis/pressure-head.png" alt="Slide2 pressure head contours through the tailings and foundation, with the phreatic surface in magenta and boundary markers along the surface" loading="lazy" decoding="async"></div><figcaption>Pressure head contours for the final design, with the phreatic surface in magenta.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Boundary conditions</h3>
+                <p><strong>Pond:</strong> a total head boundary equal to the pond water level, applied along the beach from the upstream edge of the model to the edge of the pond.</p>
+                <p><strong>Exposed surfaces:</strong> the dry beach, the tailings slopes, the dyke and the ground downstream were left as unknown boundaries, so the solver decides where water seeps out and where the surface stays dry.</p>
+                <p><strong>Base:</strong> the bedrock is impermeable, so no flow crosses the bottom of the foundation.</p>
+                <h3>Mesh</h3>
+                <p>The section was meshed into 8,008 elements with 4,331 nodes. The solver returns total head, pressure head and flow at every node, and the phreatic surface is where pressure head is zero.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="design">
+          <div class="sc-wrap">
+            <p class="sc-label">04 — Design</p>
+            <h2 class="sc-h2">Optimizing the Pond Setback</h2>
+            <p class="sc-lead">The design question was how far the pond must be kept from the face of the dam so that, at point A, the phreatic surface stays at least 1.5 m below the ground surface and the face stays dry.</p>
+            <div class="sc-row sc-row--flip">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Point A"><img src="../assets/img/projects/tsf-seepage-analysis/point-a-clearance.png" alt="Close-up of the tailings slope near point A, with a 1.5 m marker between the ground surface and the phreatic surface" loading="lazy" decoding="async"></div><figcaption>Phreatic surface at point A, with the required 1.5 m clearance marked.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Iterating the design</h3>
+                <p>Moving the pond edge changes both where the head boundary ends and the head it applies, because the beach slopes at 1%. Each trial position was solved again and the depth to the phreatic surface checked at point A.</p>
+                <p>A pond closer to the dam raises the phreatic surface at A, and one further back lowers it. The aim was the closest pond position that still met the 1.5 m clearance, so the operator keeps as much pond capacity as possible.</p>
+                <p>In the final model the pond edge sits at x = 790.3 m and the raised slope begins at x = 920 m.</p>
+              </div>
+            </div>
+            <div class="st-table-wrap st-table-wrap--fit"><table class="st-table"><caption>Final design</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody><tr class="is-governing"><td>Recommended pond setback</td><td>≈ 129.7 m</td></tr><tr><td>Total head at the pond</td><td>≈ 68.703 m</td></tr><tr><td>Phreatic surface depth at point A</td><td>≈ 1.515 m</td></tr><tr><td>Required depth at point A</td><td>1.500 m</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="flow">
+          <div class="sc-wrap">
+            <p class="sc-label">05 — Flow</p>
+            <h2 class="sc-h2">Flow Net and Seepage Discharge</h2>
+
+            <div class="sc-row">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Flow net"><img src="../assets/img/projects/tsf-seepage-analysis/flow-net.png" alt="Total head contours and flow lines running from the pond through the tailings and foundation to the starter dyke" loading="lazy" decoding="async"></div><figcaption>Flow net for the final design: total head contours and flow lines.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Reading the flow net</h3>
+                <p>Water leaves the pond and flows down through the tailings and into the more permeable foundation, then rises toward the ground surface around the starter dyke.</p>
+                <p>Head drops steadily along the tailings, then more sharply around the dyke, where the equipotential lines bunch together.</p>
+              </div>
+            </div>
+            <div class="sc-row sc-row--flip">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Flow net"><img src="../assets/img/projects/tsf-seepage-analysis/flow-net-dyke.png" alt="Close-up of flow lines and total head contours around the starter dyke and downstream foundation" loading="lazy" decoding="async"></div><figcaption>Flow around the starter dyke.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Around the starter dyke</h3>
+                <p>Close to the dyke, flow lines pass beneath the clay core through the foundation, as the core’s very low permeability turns flow away from it.</p>
+                <p>The flow then turns upward and leaves through the ground just downstream of the toe, which is why the pore pressure at point B matters.</p>
+              </div>
+            </div>
+            <div class="sc-row">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Discharge"><img src="../assets/img/projects/tsf-seepage-analysis/discharge.png" alt="Slide2 flux section through the tailings reporting 28.968 cubic metres per day" loading="lazy" decoding="async"></div><figcaption>Flux section reporting the discharge per metre of dam.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Seepage discharge</h3>
+                <p>A flux section through the model gave a discharge of 28.968 m³/day per metre of dam. Over 100 m of dam this is about 2,897 m³/day, or 0.0335 m³/s.</p>
+                <p>This is the flow that return-water pumps would need to send back to the pond, so it sets their design capacity.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="stress">
+          <div class="sc-wrap">
+            <p class="sc-label">06 — Stress</p>
+            <h2 class="sc-h2">Effective Stress Downstream of the Dyke</h2>
+
+            <div class="sc-row">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Point B"><img src="../assets/img/projects/tsf-seepage-analysis/point-b.png" alt="Pressure head contours around the starter dyke with a query at point B reading 1.188 m" loading="lazy" decoding="async"></div><figcaption>Pressure head query at point B.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Point B</h3>
+                <p>The model gave a pressure head of 1.188 m at point B, 1 m downstream of the dyke toe and 1 m deep.</p>
+                <p><strong>Total stress:</strong> σ = 19 × 1 = 19.00 kPa<br><strong>Pore pressure:</strong> u = 9.81 × 1.188 = 11.65 kPa<br><strong>Effective stress:</strong> σ′ = 19.00 − 11.65 = 7.35 kPa</p>
+                <p>The pressure head is larger than the 1 m depth, so the water there is above hydrostatic and flowing upward. This leaves a low effective stress at the toe, an area to watch for seepage and loss of strength.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="recommendation">
+          <div class="sc-wrap">
+            <p class="sc-label">07 — Recommendation</p>
+            <h2 class="sc-h2">Recommendation and Limits</h2>
+
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Recommendation</h3>
+                <p>The operator should control the discharge of tailings slurry so that the pond edge stays at least about 129.7 m from the start of the raised slope. At that setback the model keeps the phreatic surface 1.5 m below the surface at point A, so the face of the dam stays dry.</p>
+                <p>Return-water pumps should be sized for about 2,897 m³/day per 100 m of dam.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Limitations</h3>
+                <p>The model is two-dimensional and steady state, with uniform, saturated hydraulic conductivity in each material, so it does not capture layering, changes over time or unsaturated flow.</p>
+                <p>Meeting the seepage criterion keeps the face dry, but it does not by itself show the dam is stable. A full design would also need slope stability, static liquefaction and deformation checks.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="skills">
+          <div class="sc-wrap">
+            <p class="sc-label">08 — Skills</p>
+            <h2 class="sc-h2">Skills Demonstrated</h2>
+
+            <div class="sc-skills">
+              <div><h3>Modelling</h3><ul><li>Rocscience Slide2</li><li>Finite element seepage analysis</li><li>Hydraulic boundary conditions</li></ul></div>
+              <div><h3>Geotechnical</h3><ul><li>Phreatic surface and flow nets</li><li>Seepage discharge</li><li>Effective stress</li></ul></div>
+              <div><h3>Design</h3><ul><li>Iterative design optimization</li><li>Design criteria checks</li><li>Engineering recommendations</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+      <nav class="entry-nav" aria-label="Portfolio entries" data-entry-nav></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="grid site-footer__top">
+        <div class="site-footer__cta">
+          <p class="label">Get in touch</p>
+          <a class="footer-email" href="../contact.html" data-site="email">Email address</a>
+        </div>
+        <nav class="site-footer__links" aria-label="Footer">
+          <a href="../projects.html">Projects &amp; Experiences</a>
+          <a href="../about.html">About</a>
+          <a href="../resume.html">Resume</a>
+          <a href="../contact.html" data-site="linkedin">LinkedIn ↗</a>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© <span data-year>2026</span> Tedrick Babayanarv</span>
+        <span>Civil Engineering · University of Toronto</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
