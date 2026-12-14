@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/main.css?v=20261206-7">
   <link rel="stylesheet" href="../assets/css/survey-camp.css?v=20261206-7">
+  <link rel="stylesheet" href="../assets/css/steel-building.css?v=20261207-1">
   <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
   <script src="../assets/js/site-data.js?v=20261206-7" defer></script>
   <script src="../assets/js/main.js?v=20261206-7" defer></script>
@@ -52,9 +53,10 @@
           <p class="eyebrow">Entry 05 · Water Resources · GIS Analysis</p>
           <h1 class="sc-title">Spatial Precipitation Analysis</h1>
           <dl class="sc-meta">
+            <div><dt>Course</dt><dd>CIV250 — Hydrology and Hydraulics</dd></div>
             <div><dt>Date</dt><dd>March 2026</dd></div>
             <div><dt>Location</dt><dd>Toronto, Ontario</dd></div>
-            <div><dt>Type</dt><dd>Water Resources · GIS Analysis</dd></div>
+            <div><dt>Type</dt><dd>Individual assignment</dd></div>
             <div><dt>Software</dt><dd>ArcGIS Pro</dd></div>
           </dl>
           <figure class="sc-cover">
@@ -70,6 +72,72 @@
             <div class="sc-author">
               <p>This project analyzed the spatial distribution of precipitation across Toronto using rain-gauge data and ArcGIS Pro.</p>
               <p>Because rain gauges provide precipitation measurements only at specific locations, the project used spatial-analysis methods to estimate rainfall between monitoring stations and determine a representative areal-average precipitation value for the city.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="method">
+          <div class="sc-wrap">
+            <p class="sc-label">02 — Method</p>
+            <h2 class="sc-h2">Data and Method</h2>
+            <p class="sc-lead">Four rain-gauge readings for the March 17, 2024 storm were turned into a continuous precipitation surface and a single areal-average value for the city.</p>
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Preparing the gauge data</h3>
+                <p>I imported the supplied shapefiles for the rain gauges and the Toronto boundary into ArcGIS Pro and used the attribute table to identify the four stations. I then looked up each station’s daily precipitation for March 17, 2024 in the Environment and Climate Change Canada historical climate database and added it to a new floating-point field (“Preci”) in the gauge layer, so the values could be used directly by the spatial-analysis tools.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Two spatial methods</h3>
+                <p><strong>IDW interpolation:</strong> the gauge layer was the input and “Preci” the Z value. The resulting raster was clipped to the Toronto boundary.</p>
+                <p><strong>Thiessen polygons:</strong> the Create Thiessen Polygons tool split the area into zones closest to each gauge. The polygons were clipped to the city, and Calculate Geometry gave each area in km². Each gauge’s reading was weighted by its polygon area to get the areal average.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="results">
+          <div class="sc-wrap">
+            <p class="sc-label">03 — Results</p>
+            <h2 class="sc-h2">Precipitation Maps and Areal Average</h2>
+
+            <div class="sc-row">
+              <figure class="sc-fig sc-fig--tall"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/toronto-precipitation/map-idw.jpg" alt="IDW precipitation surface clipped to the Toronto boundary, with the four rain gauges marked" loading="lazy" decoding="async"></div><figcaption>IDW interpolated precipitation across Toronto, March 17, 2024. Select to enlarge.</figcaption></figure>
+              <div class="sc-text">
+                <h3>IDW precipitation surface</h3><p>The IDW surface shows a gradient across the city: areas near gauges with higher readings take higher values, and areas near gauges with lower readings take lower values. Gauges are shown as points and the interpolated values as a colour ramp.</p>
+              </div>
+            </div>
+            <div class="sc-row sc-row--flip">
+              <figure class="sc-fig sc-fig--tall"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/toronto-precipitation/map-thiessen.jpg" alt="Thiessen polygons dividing Toronto into four gauge zones, coloured by recorded precipitation" loading="lazy" decoding="async"></div><figcaption>Thiessen polygons used for the areal average. Select to enlarge.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Thiessen polygons</h3><p>The Thiessen analysis divided Toronto into four zones, one per gauge. Each zone assumes its gauge’s reading applies across the whole polygon, and each polygon is coloured by that value.</p>
+              </div>
+            </div>
+            <div class="st-table-wrap"><table class="st-table"><caption>Thiessen-weighted areal average precipitation</caption><thead><tr><th scope="col">Polygon area A (km²)</th><th scope="col">Precipitation P (mm)</th><th scope="col">A × P</th></tr></thead><tbody><tr><td>282</td><td>0</td><td>0</td></tr><tr><td>47</td><td>1</td><td>47</td></tr><tr><td>227</td><td>0</td><td>0</td></tr><tr><td>101.1</td><td>2.4</td><td>242.64</td></tr><tr class="is-governing"><td><strong>657.1</strong></td><td></td><td><strong>289.64</strong></td></tr></tbody></table></div>
+            <p class="st-note">P<sub>avg</sub> = Σ A<sub>i</sub>P<sub>i</sub> / Σ A<sub>i</sub> = 289.64 / 657.1 = <strong>0.44 mm</strong> over Toronto for March 17, 2024.</p>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="discussion">
+          <div class="sc-wrap">
+            <p class="sc-label">04 — Discussion</p>
+            <h2 class="sc-h2">Comparing the Two Methods</h2>
+
+            <div class="sc-author">
+              <p>The two methods describe the same storm in different ways. IDW assumes rainfall changes gradually between gauges, while the Thiessen method assumes a uniform value inside each gauge’s zone. The Thiessen weighting gives one representative number, 0.44 mm, that can be used in further hydrologic calculations.</p>
+              <p>The main limitation is coverage: only four gauges represent the whole city, so local variation between them is not captured by either method.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="skills">
+          <div class="sc-wrap">
+            <p class="sc-label">05 — Skills</p>
+            <h2 class="sc-h2">Skills Demonstrated</h2>
+
+            <div class="sc-skills">
+              <div><h3>GIS Analysis</h3><ul><li>ArcGIS Pro</li><li>IDW interpolation</li><li>Thiessen polygons</li><li>Clipping and geometry calculation</li></ul></div>
+              <div><h3>Hydrology</h3><ul><li>Point vs. areal precipitation</li><li>Areal-average precipitation</li><li>Public climate data sources</li></ul></div>
+              <div><h3>Communication</h3><ul><li>Map layout and cartography</li><li>Technical report writing</li></ul></div>
             </div>
           </div>
         </section>

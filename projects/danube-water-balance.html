@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/main.css?v=20261206-7">
   <link rel="stylesheet" href="../assets/css/survey-camp.css?v=20261206-7">
+  <link rel="stylesheet" href="../assets/css/steel-building.css?v=20261207-1">
   <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
   <script src="../assets/js/site-data.js?v=20261206-7" defer></script>
   <script src="../assets/js/main.js?v=20261206-7" defer></script>
@@ -52,9 +53,10 @@
           <p class="eyebrow">Entry 03 · Water Resources · GIS Analysis</p>
           <h1 class="sc-title">Danube River Basin Water Balance Analysis</h1>
           <dl class="sc-meta">
+            <div><dt>Course</dt><dd>CIV250 — Hydrology and Hydraulics</dd></div>
             <div><dt>Date</dt><dd>April 2026</dd></div>
             <div><dt>Location</dt><dd>Danube River Basin, Europe</dd></div>
-            <div><dt>Type</dt><dd>Water Resources · GIS Analysis</dd></div>
+            <div><dt>Team</dt><dd>Group of four</dd></div>
             <div><dt>Software</dt><dd>ArcGIS Pro</dd></div>
           </dl>
           <figure class="sc-cover">
@@ -70,6 +72,75 @@
             <div class="sc-author">
               <p>This project evaluated the 2015 water balance of the Danube River Basin using precipitation and actual evapotranspiration data within ArcGIS Pro.</p>
               <p>The goal was to analyze the spatial relationship between water entering the basin through precipitation and water leaving through evapotranspiration, then estimate the remaining water available for runoff and storage using the basin water-balance relationship.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="method">
+          <div class="sc-wrap">
+            <p class="sc-label">02 — Method</p>
+            <h2 class="sc-h2">Data and Processing</h2>
+            <p class="sc-lead">Satellite precipitation and evapotranspiration for 2015 were brought into ArcGIS Pro, matched to the watershed, and combined with the water-balance equation.</p>
+            <figure class="st-wide"><div class="media media--contain" data-label="Workflow"><img src="../assets/img/projects/danube-water-balance/method-flowchart.png" alt="Flowchart: acquire precipitation from Giovanni, acquire AET from USGS, pre-process in ArcGIS Pro, apply the water-balance equation" loading="lazy" decoding="async"></div><figcaption>Workflow: data acquisition, pre-processing in ArcGIS Pro and the basin water balance.</figcaption></figure>
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Inputs</h3>
+                <p><strong>Precipitation:</strong> monthly GPM (IMERG) satellite–gauge estimates in mm, accumulated over 2015 in NASA’s Giovanni platform for the Danube watershed shape and exported as a GeoTIFF.</p>
+                <p><strong>Actual evapotranspiration:</strong> the 2015 annual SSEBop AET dataset from the US Geological Survey, clipped to the watershed with Extract by Mask.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Water balance</h3>
+                <p>Over a single year the change in storage cannot be neglected, so the balance was written as P − E = Q + ΔS: precipitation minus actual evapotranspiration equals discharge plus the change in surface and subsurface storage.</p>
+                <p>The P − E surface was calculated cell by cell with the Raster Calculator, and basin means were read from each layer’s statistics.</p>
+              </div>
+            </div>
+            <div class="sc-records">
+              <div class="sc-strip st-strip--3">
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/danube-water-balance/giovanni-precipitation.jpg" alt="Giovanni map of accumulated 2015 GPM precipitation over the Danube watershed" loading="lazy" decoding="async"></div><figcaption>Accumulated 2015 precipitation from Giovanni</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/danube-water-balance/aet-clipped.jpg" alt="ArcGIS Pro view of the SSEBop AET layer clipped to the Danube watershed" loading="lazy" decoding="async"></div><figcaption>AET layer clipped to the watershed</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/danube-water-balance/p-minus-e-raster.jpg" alt="ArcGIS Pro view of the P minus AET raster over the Danube watershed" loading="lazy" decoding="async"></div><figcaption>P − AET raster from the Raster Calculator</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="results">
+          <div class="sc-wrap">
+            <p class="sc-label">03 — Results</p>
+            <h2 class="sc-h2">Precipitation, Evapotranspiration and P − E</h2>
+
+            <div class="sc-records">
+              <div class="sc-strip st-strip--3">
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/danube-water-balance/map-precipitation.jpg" alt="Map of 2015 precipitation over the Danube River Basin, highest in the west near the Alps" loading="lazy" decoding="async"></div><figcaption>Precipitation, 2015 (mm)</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/danube-water-balance/map-aet.jpg" alt="Map of 2015 actual evapotranspiration over the Danube River Basin, highest in the south and southeast" loading="lazy" decoding="async"></div><figcaption>Actual evapotranspiration, 2015 (mm)</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/danube-water-balance/map-p-minus-e.jpg" alt="Map of precipitation minus evapotranspiration over the Danube River Basin" loading="lazy" decoding="async"></div><figcaption>Precipitation minus evapotranspiration, 2015 (mm)</figcaption></figure>
+              </div>
+            </div>
+            <div class="st-table-wrap"><table class="st-table"><caption>Basin water balance, 2015</caption><thead><tr><th scope="col">Layer</th><th scope="col">Range (mm)</th><th scope="col">Spatial pattern</th></tr></thead><tbody><tr><td>Precipitation (P)</td><td>412 – 1,519</td><td>Highest in the west near the Alps, decreasing to the east and southeast</td></tr><tr><td>Actual evapotranspiration (E)</td><td>173 – 896</td><td>Highest in the warmer south and southeast, lower in the north and mountains</td></tr><tr class="is-governing"><td>P − E</td><td>−276 – 1,061</td><td>Basin average <strong>186.6 mm</strong>: an overall surplus, with local deficits in the southeast</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="discussion">
+          <div class="sc-wrap">
+            <p class="sc-label">04 — Discussion</p>
+            <h2 class="sc-h2">What the Balance Shows</h2>
+
+            <div class="sc-author">
+              <p>The basin had a positive water balance in 2015, but the surplus is not spread evenly. The western side near the Alps, with high precipitation and moderate evapotranspiration, likely supplies most of the runoff, while parts of the southeast show very small surpluses or deficits. For water-resource planning, that difference matters more than the basin-wide average.</p>
+              <p>The analysis has clear limits: satellite data are coarse and smooth out local effects of topography and land cover, a single year does not capture year-to-year variability, and groundwater recharge, soil-moisture storage and human withdrawals were not modelled separately. Keeping every layer clipped to the same boundary and in the same projection was essential for the result to be valid.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="skills">
+          <div class="sc-wrap">
+            <p class="sc-label">05 — Skills</p>
+            <h2 class="sc-h2">Skills Demonstrated</h2>
+
+            <div class="sc-skills">
+              <div><h3>GIS Analysis</h3><ul><li>ArcGIS Pro</li><li>Raster clipping (Extract by Mask)</li><li>Raster Calculator</li><li>Layer statistics</li></ul></div>
+              <div><h3>Hydrology</h3><ul><li>Basin water balance</li><li>Satellite precipitation (GPM)</li><li>Actual evapotranspiration (SSEBop)</li></ul></div>
+              <div><h3>Professional Practice</h3><ul><li>Team project</li><li>Technical report writing</li><li>Map production</li></ul></div>
             </div>
           </div>
         </section>

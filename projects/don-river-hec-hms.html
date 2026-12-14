@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/main.css?v=20261206-7">
   <link rel="stylesheet" href="../assets/css/survey-camp.css?v=20261206-7">
+  <link rel="stylesheet" href="../assets/css/steel-building.css?v=20261207-1">
   <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
   <script src="../assets/js/site-data.js?v=20261206-7" defer></script>
   <script src="../assets/js/main.js?v=20261206-7" defer></script>
@@ -52,10 +53,11 @@
           <p class="eyebrow">Entry 04 · Water Resources · Hydrological Modelling</p>
           <h1 class="sc-title">Don River Watershed Hydrological Modelling</h1>
           <dl class="sc-meta">
+            <div><dt>Course</dt><dd>CIV250 — Hydrology and Hydraulics</dd></div>
             <div><dt>Date</dt><dd>March 2026</dd></div>
-            <div><dt>Location</dt><dd>Toronto, Ontario</dd></div>
-            <div><dt>Type</dt><dd>Water Resources · Hydrological Modelling</dd></div>
-            <div><dt>Software</dt><dd>HEC-HMS</dd></div>
+            <div><dt>Location</dt><dd>Don River Watershed, Toronto</dd></div>
+            <div><dt>Team</dt><dd>Group of five</dd></div>
+            <div><dt>Software</dt><dd>HEC-HMS · ArcGIS Pro</dd></div>
           </dl>
           <figure class="sc-cover">
             <div class="media media--contain" data-label="Cover image"><img src="../assets/img/projects/don-river-hec-hms/cover.png" alt="HEC-HMS subbasin results for the June 2023 storm: precipitation, losses and outflow hydrograph" fetchpriority="high" decoding="async"></div>
@@ -70,6 +72,78 @@
             <div class="sc-author">
               <p>This project involved developing and calibrating a hydrological model of the Don River Watershed to simulate the rainfall-runoff response of a June 2023 storm event.</p>
               <p>The Don River watershed is highly urbanized, which reduces infiltration and increases surface runoff. Observed precipitation and streamflow data from multiple hydrometric stations were used to compare simulated and measured watershed response.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="model">
+          <div class="sc-wrap">
+            <p class="sc-label">02 — Model</p>
+            <h2 class="sc-h2">Building the HEC-HMS Model</h2>
+            <p class="sc-lead">The model was set up for a June 2023 storm and compared against three Environment Canada hydrometric stations.</p>
+            <div class="sc-row">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/don-river-hec-hms/basin-model.png" alt="HEC-HMS basin model of the Don River watershed with subbasins, reaches, junctions and the outlet" loading="lazy" decoding="async"></div><figcaption>Basin model of the Don River watershed in HEC-HMS.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Basin model</h3><p>The watershed was represented with subbasins, reaches, junctions and an outlet, connected along the drainage network so upstream flow is routed to the mouth. A structured discretization split each subbasin into grid cells so gridded precipitation and temperature could be applied, using the watershed’s UTM coordinate system.</p><p class="sc-subhead">Observed flow</p><p>Don River at Todmorden (02HC024) near the outlet, West Branch at York Mills (02HC005) and East Branch near Thornhill (02HC056), entered as discharge gauges at the matching junctions.</p>
+              </div>
+            </div>
+            <div class="st-table-wrap"><table class="st-table"><caption>Hydrologic methods applied to every subbasin</caption><thead><tr><th scope="col">Process</th><th scope="col">Method</th></tr></thead><tbody><tr><td>Infiltration and initial losses</td><td>SCS Curve Number</td></tr><tr><td>Rainfall to runoff</td><td>Snyder Unit Hydrograph</td></tr><tr><td>Baseflow</td><td>Linear Reservoir</td></tr><tr><td>Channel routing</td><td>Lag (120 min)</td></tr><tr><td>Interception</td><td>Simple Canopy</td></tr><tr><td>Snow accumulation and melt</td><td>Gridded Temperature Index</td></tr><tr><td>Evapotranspiration</td><td>Gridded Hamon</td></tr><tr><td>Meteorology</td><td>Gridded precipitation and temperature, converted to HEC-DSS</td></tr><tr><td>Control</td><td>Single event, daily time step, June 7–21, 2023</td></tr></tbody></table></div>
+            <figure class="st-wide"><div class="media media--contain" data-label="Workflow" style="aspect-ratio:1407/1059"><img src="../assets/img/projects/don-river-hec-hms/method-flowchart.png" alt="Six-phase methodology flowchart from data acquisition and terrain processing to simulation and calibration" loading="lazy" decoding="async"></div><figcaption>Methodology, from data acquisition and terrain processing in ArcGIS Pro to calibration in HEC-HMS. Select to enlarge.</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="calibration">
+          <div class="sc-wrap">
+            <p class="sc-label">03 — Results</p>
+            <h2 class="sc-h2">Calibration Results</h2>
+            <p class="sc-lead">Simulated hydrographs were compared with observed flow at each junction, adjusting parameters from upstream to downstream.</p>
+            <div class="sc-records">
+              <div class="sc-strip st-strip--3">
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/don-river-hec-hms/hydrograph-junction-3.png" alt="HEC-HMS graph of observed and simulated flow at Junction 3" loading="lazy" decoding="async"></div><figcaption>Junction 3: observed (black) and simulated (blue) flow</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/don-river-hec-hms/hydrograph-junction-2.png" alt="HEC-HMS graph of observed and simulated flow at Junction 2" loading="lazy" decoding="async"></div><figcaption>Junction 2: simulated peak two days after the observed peak</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/don-river-hec-hms/hydrograph-junction-1.png" alt="HEC-HMS graph of outflow at Junction 1 with contributions from the two reaches" loading="lazy" decoding="async"></div><figcaption>Junction 1 (outlet): combined flow from both branches</figcaption></figure>
+              </div>
+            </div>
+            <div class="st-table-wrap"><table class="st-table"><caption>Calibrated parameters and model performance</caption><thead><tr><th scope="col"></th><th scope="col">Junction 3</th><th scope="col">Junction 2</th></tr></thead><tbody><tr><td>SCS Curve Number</td><td>72</td><td>74</td></tr><tr><td>Initial abstraction</td><td>14 mm</td><td>12.7 mm</td></tr><tr><td>Snyder lag time / peaking coefficient</td><td>12 h / 0.48</td><td>12 h / 0.48</td></tr><tr><td>Baseflow</td><td>0.2 m³/s</td><td>0.2 m³/s</td></tr><tr><td>Peak flow, observed → simulated</td><td>7.0 → 5.6 m³/s (June 14)</td><td>3.5 (June 12) → 3.7 m³/s (June 14)</td></tr><tr><td>Runoff volume, observed → simulated</td><td>25.26 → 20.52 mm</td><td>13.71 → 22.65 mm</td></tr><tr class="is-governing"><td>Nash–Sutcliffe efficiency</td><td>0.0622</td><td>−1.794</td></tr><tr class="is-governing"><td>Percent bias</td><td>−18.84%</td><td>63.39%</td></tr></tbody></table></div>
+            <p class="st-note">At the outlet (Junction 1) the model peaked at 9.1 m³/s on June 14, 2023: 5.5 m³/s from Reach 3 and 3.6 m³/s from Reach 2, with a runoff volume of 21.31 mm.</p>
+            <div class="sc-row sc-row--flip">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/don-river-hec-hms/subbasin-1-results.png" alt="HEC-HMS subbasin 1 results showing precipitation, losses and outflow" loading="lazy" decoding="async"></div><figcaption>Subbasin 1 (around the outlet): precipitation, losses and outflow.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Subbasin 1</h3><p>The subbasin around the outlet received 70.42 mm of rain over the event. About 61% (42.93 mm) was lost to infiltration and initial abstraction, leaving 27.50 mm of excess runoff. Rainfall overtook losses on June 12 once the soil was saturated, and flow peaked at 22.7 m³/s on June 14.</p><p>Temperatures stayed around 15–20 °C, so snowmelt did not contribute.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="discussion">
+          <div class="sc-wrap">
+            <p class="sc-label">04 — Discussion</p>
+            <h2 class="sc-h2">Interpreting the Model</h2>
+
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Sensitivity and error propagation</h3>
+                <p>The model was very sensitive to the Curve Number: 72 at Junction 3 under-predicted runoff (PBIAS −18.84%), while 74 at Junction 2 over-predicted it (63.39%). Because flow is routed downstream, errors at the upstream junctions carried through to the outlet, although the outlet peak timing was still captured reasonably well.</p>
+                <p>For design, under-predicted peaks risk undersized infrastructure, while over-predicted runoff leads to overly conservative and costly designs. The 61% infiltration loss in Subbasin 1 also shows why keeping permeable ground matters in an urban watershed: more impervious cover would push more runoff to the peak.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Challenges</h3>
+                <p>Entering the temperature grid with the unit “MM” instead of “DEG C” stopped the simulation, a reminder of how strict HEC-HMS is about data types.</p>
+                <p>At Junction 2 the simulated peak was consistently two days late. Possible causes are the manual time-shifting of the gridded data, a reporting lag in the observed record, or an overestimated Snyder lag time. The proposed next step is to reduce the 12-hour lag time step by step and see whether the timing improves.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="skills">
+          <div class="sc-wrap">
+            <p class="sc-label">05 — Skills</p>
+            <h2 class="sc-h2">Skills Demonstrated</h2>
+
+            <div class="sc-skills">
+              <div><h3>Hydrologic Modelling</h3><ul><li>HEC-HMS basin and meteorological models</li><li>Gridded data in HEC-DSS</li><li>Model calibration (NSE, PBIAS)</li></ul></div>
+              <div><h3>Hydrology</h3><ul><li>Rainfall–runoff processes</li><li>Urban watershed response</li><li>Hydrograph interpretation</li></ul></div>
+              <div><h3>Professional Practice</h3><ul><li>Team project</li><li>Troubleshooting model errors</li><li>Technical report writing</li></ul></div>
             </div>
           </div>
         </section>
