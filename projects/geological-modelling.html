@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/main.css?v=20261214-1">
   <link rel="stylesheet" href="../assets/css/survey-camp.css?v=20261214-2">
+  <link rel="stylesheet" href="../assets/css/steel-building.css?v=20261214-3">
   <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
   <script src="../assets/js/site-data.js?v=20261214-1" defer></script>
   <script src="../assets/js/main.js?v=20261214-1" defer></script>
@@ -52,9 +53,11 @@
           <p class="eyebrow">Entry 11 · Geology · Subsurface Modelling</p>
           <h1 class="sc-title">3D Geological Modelling &amp; Structural Interpretation</h1>
           <dl class="sc-meta">
+            <div><dt>Course</dt><dd>CIV185</dd></div>
             <div><dt>Date</dt><dd>April 2025</dd></div>
-            <div><dt>Location</dt><dd>Toronto, Ontario</dd></div>
-            <div><dt>Type</dt><dd>Geology · Subsurface Modelling</dd></div>
+            <div><dt>Team</dt><dd>Pair</dd></div>
+            <div><dt>Software</dt><dd>Visible Geology</dd></div>
+            <div><dt>Type</dt><dd>Graded tutorial</dd></div>
           </dl>
           <figure class="sc-cover">
             <div class="media media--contain" data-label="Cover image"><img src="../assets/img/projects/geological-modelling/cover.png" alt="Three-dimensional geological block model with tilted strata, a dike, a fault and an erosional valley" fetchpriority="high" decoding="async"></div>
@@ -69,6 +72,94 @@
             <div class="sc-author">
               <p>This project involved constructing and interpreting a 3D geological model representing a sequence of sedimentary deposition, igneous intrusion, tectonic deformation, erosion, faulting, and later deposition.</p>
               <p>The model was developed progressively to represent the geological history of the site, using principles such as superposition, cross-cutting relationships, unconformities, faulting, and erosion to establish the relative timing of geological events.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="history">
+          <div class="sc-wrap">
+            <p class="sc-label">02 — Geologic History</p>
+            <h2 class="sc-h2">Building the Model Event by Event</h2>
+            <p class="sc-lead">The model was rebuilt in Visible Geology from a hypothetical region’s geologic history, one event at a time, with each step justified by a principle of relative dating.</p>
+            <div class="sc-records">
+              <div class="sc-strip st-strip--5">
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/geological-modelling/step-1-deposition.png" alt="Four flat sedimentary layers under the ocean" loading="lazy" decoding="async"></div><figcaption>1 · Marine deposition</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/geological-modelling/step-2-dike.png" alt="A vertical dike cutting through the flat layers" loading="lazy" decoding="async"></div><figcaption>2 · Dike intrusion</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/geological-modelling/step-3-tilt-erosion.png" alt="The layers and dike tilted and eroded" loading="lazy" decoding="async"></div><figcaption>3 · Tilting and erosion</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/geological-modelling/step-4-new-deposition.png" alt="Two flat layers deposited over the tilted rocks" loading="lazy" decoding="async"></div><figcaption>4 · New deposition</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/geological-modelling/step-5-uplift-erosion.png" alt="The whole block uplifted with an irregular eroded surface" loading="lazy" decoding="async"></div><figcaption>5 · Uplift and erosion</figcaption></figure>
+              </div>
+            </div>
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Older rocks</h3>
+                <p><strong>1. Deposition:</strong> layers A, B, C and E were laid down flat beneath the ocean. By superposition, A is the oldest and E the youngest.</p>
+                <p><strong>2. Intrusion:</strong> dike F cut vertically through all four layers. By cross-cutting relationships, it is younger than every layer it cuts.</p>
+                <p><strong>3. Tilting and erosion:</strong> a tectonic event tilted the layers and the dike, and uplift exposed them to erosion. The eroded surface became an angular unconformity, a gap in the rock record.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Younger rocks</h3>
+                <p><strong>4. New deposition:</strong> after subsidence, flat layers G and H were deposited on the unconformity, making H the youngest layer.</p>
+                <p><strong>5. Uplift and erosion:</strong> the region was raised again and eroded into valleys, starting another gap in the record at the surface.</p>
+                <p>As the assignment set out, the sill was left out because Visible Geology cannot model one, and only two layers were placed above the unconformity.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="fault">
+          <div class="sc-wrap">
+            <p class="sc-label">03 — Faulting</p>
+            <h2 class="sc-h2">Fault and Topography</h2>
+            <p class="sc-lead">As the last modelling step, a normal fault with 15 m of slip, striking 035° and dipping 35° to the east, was added, and the surface was shaped into a valley.</p>
+            <div class="sc-row">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Fault and valley"><img src="../assets/img/projects/geological-modelling/fault-valley-plan.png" alt="Oblique view from above of the model with the fault plane, valley contours, drill cores and outcrop pattern" loading="lazy" decoding="async"></div><figcaption>The fault plane cutting the valley, seen from above.</figcaption></figure>
+              <div class="sc-text">
+                <h3>How the valley changes what is exposed</h3>
+                <p>The valley cuts down through the young horizontal layers and exposes the tilted rocks and the dike beneath them. It also crosses the fault, so the fault trace appears at the surface, where it can step the ground.</p>
+                <p>With a flat surface, the angular relationship between the unconformity and the dipping layers would stay hidden. Topography controls what can be seen in map view and in section, and so how the structure is read in the field.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="sections">
+          <div class="sc-wrap">
+            <p class="sc-label">04 — Interpretation</p>
+            <h2 class="sc-h2">Sections, Cores and Map</h2>
+
+            <div class="sc-records">
+              <div class="sc-strip st-strip--3">
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/geological-modelling/cross-sections.png" alt="The model cut by strike-parallel and strike-perpendicular cross-sections" loading="lazy" decoding="async"></div><figcaption>Strike-parallel and strike-perpendicular sections</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/geological-modelling/drill-cores.png" alt="Vertical and inclined drill cores through the model, with the inclined core crossing the fault" loading="lazy" decoding="async"></div><figcaption>Vertical and inclined drill cores</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/geological-modelling/strike-perpendicular-section.png" alt="The strike-perpendicular cross-section through the model" loading="lazy" decoding="async"></div><figcaption>Strike-perpendicular section</figcaption></figure>
+              </div>
+            </div>
+            <div class="sc-row sc-row--flip">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Map view"><img src="../assets/img/projects/geological-modelling/map-view.png" alt="Map view of the model showing layer outcrops, the dike, the fault trace, contours, drill cores and strike-and-dip symbols" loading="lazy" decoding="async"></div><figcaption>Final map view of the model.</figcaption></figure>
+              <div class="sc-text">
+                <h3>Reading the model</h3>
+                <p><strong>Cross-sections:</strong> one parallel and one perpendicular to strike, showing the dip of the layers below the unconformity and the offset across the fault.</p>
+                <p><strong>Drill cores:</strong> a vertical core and an inclined core placed to pass through the fault, sampling the layers on both sides.</p>
+                <p><strong>Map view:</strong> strike-and-dip decals mark the beds, the dike, the fault and the unconformity, and the outcrop pattern bends where the valley cuts the layers.</p>
+              </div>
+            </div>
+            <div class="sc-author">
+              <p class="sc-subhead">My contribution</p>
+              <p>This was done with a partner. I was involved in everything, building the model in Visible Geology and writing the report.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="skills">
+          <div class="sc-wrap">
+            <p class="sc-label">05 — Skills</p>
+            <h2 class="sc-h2">Skills Demonstrated</h2>
+
+            <div class="sc-skills">
+              <div><h3>Geology</h3><ul><li>Relative dating principles</li><li>Unconformities and intrusions</li><li>Faults and structure</li></ul></div>
+              <div><h3>Modelling</h3><ul><li>3D geological modelling</li><li>Cross-sections and drill cores</li><li>Map interpretation</li></ul></div>
+              <div><h3>Communication</h3><ul><li>Geologic history narrative</li><li>Technical figures</li><li>Concise reporting</li></ul></div>
             </div>
           </div>
         </section>

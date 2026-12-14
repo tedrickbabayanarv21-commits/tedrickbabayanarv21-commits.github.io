@@ -204,7 +204,7 @@ window.ENTRIES = [
     number: "11",
     published: true,
     title: "3D Geological Modelling & Structural Interpretation",
-    context: "Toronto, Ontario",
+    context: "Visible Geology",
     year: "April 2025",
     type: "Geology · Subsurface Modelling",
     url: "projects/geological-modelling.html",
