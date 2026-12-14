@@ -170,8 +170,8 @@ window.ENTRIES = [
     year: "November 2025",
     type: "Sustainable Infrastructure · Individual Project",
     url: "projects/vancouver-urban-metabolism.html",
-    cover: "assets/img/projects/vancouver-urban-metabolism/urban-metabolism-diagram.png",
-    coverAlt: "Urban metabolism diagram of Vancouver showing per-capita energy, water, emissions, wastewater and solid waste",
+    cover: "assets/img/projects/vancouver-urban-metabolism/cover.png?v=3",
+    coverAlt: "Diagram of the City of Vancouver with per-person energy and clean water inputs and greenhouse-gas output",
     coverContain: true,
     summary: "This project analyzed Vancouver’s urban metabolism by examining how the city consumes and moves key resources such as energy, water, fuel, and materials, and how those inputs translate into outputs including wastewater, solid waste, and greenhouse-gas emissions.",
     facts: [
