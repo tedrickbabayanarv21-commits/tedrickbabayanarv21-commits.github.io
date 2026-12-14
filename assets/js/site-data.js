@@ -47,5 +47,194 @@ window.ENTRIES = [
     coverAlt: "Murals of a surveyor and a miner on the bunkhouse beams at Survey Camp, Gull Lake, Ontario",
     summary: "Eleven days of practical fieldwork at Gull Lake, Ontario: a total-station topographic survey of Yellow Cliff and highway curve surveying, each developed into a scaled engineering drawing.",
     facts: ["Topographic Mapping — Yellow Cliff", "Highway Curve Surveying", "Total stations"]
+  },
+  {
+    id: "danube-water-balance",
+    number: "03",
+    published: true,
+    title: "Danube River Basin Water Balance Analysis",
+    context: "Danube River Basin, Europe",
+    year: "April 2026",
+    type: "Water Resources · GIS Analysis",
+    url: "projects/danube-water-balance.html",
+    cover: "assets/img/projects/danube-water-balance/cover.png",
+    coverAlt: "Maps of the Danube River Basin showing 2015 actual evapotranspiration and precipitation",
+    coverContain: true,
+    summary: "This project evaluated the 2015 water balance of the Danube River Basin using precipitation and actual evapotranspiration data within ArcGIS Pro.",
+    facts: [
+      "ArcGIS Pro",
+      "Water balance",
+      "Raster analysis"
+    ]
+  },
+  {
+    id: "don-river-hec-hms",
+    number: "04",
+    published: true,
+    title: "Don River Watershed Hydrological Modelling",
+    context: "Toronto, Ontario",
+    year: "March 2026",
+    type: "Water Resources · Hydrological Modelling",
+    url: "projects/don-river-hec-hms.html",
+    cover: "assets/img/projects/don-river-hec-hms/cover.png",
+    coverAlt: "HEC-HMS subbasin results for the June 2023 storm: precipitation, losses and outflow hydrograph",
+    coverContain: true,
+    summary: "This project involved developing and calibrating a hydrological model of the Don River Watershed to simulate the rainfall-runoff response of a June 2023 storm event.",
+    facts: [
+      "HEC-HMS",
+      "Model calibration",
+      "Rainfall-runoff"
+    ]
+  },
+  {
+    id: "toronto-precipitation",
+    number: "05",
+    published: true,
+    title: "Spatial Precipitation Analysis",
+    context: "Toronto, Ontario",
+    year: "March 2026",
+    type: "Water Resources · GIS Analysis",
+    url: "projects/toronto-precipitation.html",
+    cover: "assets/img/projects/toronto-precipitation/cover.png",
+    coverAlt: "Maps of Toronto showing an IDW precipitation surface and Thiessen polygons around the rain gauges",
+    coverContain: true,
+    summary: "This project analyzed the spatial distribution of precipitation across Toronto using rain-gauge data and ArcGIS Pro.",
+    facts: [
+      "ArcGIS Pro",
+      "IDW interpolation",
+      "Thiessen polygons"
+    ]
+  },
+  {
+    id: "kledo-creek-watershed",
+    number: "06",
+    published: true,
+    title: "Kledo Creek Watershed Delineation",
+    context: "Kledo Creek, British Columbia",
+    year: "February 2026",
+    type: "Water Resources · GIS Analysis",
+    url: "projects/kledo-creek-watershed.html",
+    cover: "assets/img/projects/kledo-creek-watershed/cover.png",
+    coverAlt: "Flow-direction raster of the Kledo Creek area with the delineated watershed boundary",
+    coverContain: true,
+    summary: "This project focused on delineating the Kledo Creek watershed in northern British Columbia using digital elevation data and ArcGIS Pro.",
+    facts: [
+      "ArcGIS Pro",
+      "DEM processing",
+      "Watershed delineation"
+    ]
+  },
+  {
+    id: "construction-ergonomics",
+    number: "07",
+    published: true,
+    title: "Construction Ergonomic Risk Assessment Using Motion Capture",
+    context: "Toronto, Ontario",
+    year: "December 2025",
+    type: "Construction Safety · Team Project",
+    url: "projects/construction-ergonomics.html",
+    cover: "assets/img/projects/construction-ergonomics/cover.png",
+    coverAlt: "Motion-capture figures showing a forward-bending lifting posture and an upright neutral posture",
+    coverContain: true,
+    summary: "This project focused on evaluating ergonomic risk in construction work using motion-capture data and the Rapid Entire Body Assessment (REBA) method.",
+    facts: [
+      "Motion capture",
+      "REBA assessment",
+      "Construction safety"
+    ]
+  },
+  {
+    id: "port-credit-go-parking",
+    number: "08",
+    published: true,
+    title: "Port Credit GO Parking Expansion",
+    context: "Mississauga, Ontario",
+    year: "November 2025",
+    type: "Infrastructure Design · Individual Project",
+    url: "projects/port-credit-go-parking.html",
+    cover: "assets/img/projects/port-credit-go-parking/cover.jpg",
+    coverAlt: "Surface parking lot at Port Credit GO Station",
+    summary: "Port Credit GO Station faces limited parking capacity during peak periods, with existing surface lots unable to consistently meet commuter demand.",
+    facts: [
+      "Design alternatives",
+      "Evaluation criteria",
+      "Parking structures"
+    ]
+  },
+  {
+    id: "vancouver-urban-metabolism",
+    number: "09",
+    published: true,
+    title: "Urban Metabolism Analysis & Infrastructure Improvements — Vancouver",
+    context: "Vancouver, British Columbia",
+    year: "November 2025",
+    type: "Sustainable Infrastructure",
+    url: "projects/vancouver-urban-metabolism.html",
+    cover: "assets/img/projects/vancouver-urban-metabolism/cover.png",
+    coverAlt: "Urban metabolism diagram of Vancouver showing per-capita energy, water, emissions, wastewater and solid waste",
+    coverContain: true,
+    summary: "This project analyzed Vancouver’s urban metabolism by examining how the city consumes and moves key resources such as energy, water, fuel, and materials, and how those inputs translate into outputs including wastewater, solid waste, and greenhouse-gas emissions.",
+    facts: [
+      "Urban metabolism",
+      "Transit",
+      "Building energy"
+    ]
+  },
+  {
+    id: "bim-cost-estimation",
+    number: "10",
+    published: true,
+    title: "BIM Quantity Takeoff & Cost Estimation",
+    context: "Revit · RSMeans · Excel",
+    year: "October 2025",
+    type: "Construction Management · Cost Estimating",
+    url: "projects/bim-cost-estimation.html",
+    cover: "assets/img/projects/bim-cost-estimation/cover.png",
+    coverAlt: "Revit wall schedule with areas, unit costs and totals",
+    coverContain: true,
+    summary: "This project involved developing a defensible construction cost estimate for a residential building using Revit, RSMeans, and Excel.",
+    facts: [
+      "Revit",
+      "RSMeans",
+      "Excel"
+    ]
+  },
+  {
+    id: "geological-modelling",
+    number: "11",
+    published: true,
+    title: "3D Geological Modelling & Structural Interpretation",
+    context: "Toronto, Ontario",
+    year: "April 2025",
+    type: "Geology · Subsurface Modelling",
+    url: "projects/geological-modelling.html",
+    cover: "assets/img/projects/geological-modelling/cover.png",
+    coverAlt: "Three-dimensional geological block model with tilted strata, a dike, a fault and an erosional valley",
+    coverContain: true,
+    summary: "This project involved constructing and interpreting a 3D geological model representing a sequence of sedimentary deposition, igneous intrusion, tectonic deformation, erosion, faulting, and later deposition.",
+    facts: [
+      "3D modelling",
+      "Cross-sections",
+      "Structural geology"
+    ]
+  },
+  {
+    id: "scadding-court-garden",
+    number: "12",
+    published: true,
+    title: "Scadding Court Community Centre Agricultural Beautification",
+    context: "Toronto, Ontario",
+    year: "March 2025",
+    type: "Community Design · Team Project",
+    url: "projects/scadding-court-garden.html",
+    cover: "assets/img/projects/scadding-court-garden/cover.png",
+    coverAlt: "Dimensioned sketch of the selected trellis fence and gate with a welcome sign",
+    coverContain: true,
+    summary: "Scadding Court Community Centre’s urban agriculture program provides community members with access to garden plots, resources, and gardening education.",
+    facts: [
+      "Design alternatives",
+      "Design sketches",
+      "Stakeholder research"
+    ]
   }
 ];
