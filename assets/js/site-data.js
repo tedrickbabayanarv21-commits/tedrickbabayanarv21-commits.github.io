@@ -125,8 +125,27 @@ window.ENTRIES = [
     ]
   },
   {
-    id: "construction-ergonomics",
+    id: "ttc-operating-speed",
     number: "07",
+    published: true,
+    title: "TTC Transit Operating Speed Analysis",
+    context: "Toronto, Ontario",
+    year: "January 2026",
+    type: "Transportation · Data Analysis",
+    url: "projects/ttc-operating-speed.html",
+    cover: "assets/img/projects/ttc-operating-speed/cover.png?v=1",
+    coverAlt: "Schematic of the two TTC routes as lines of stops, with one segment between consecutive stops highlighted",
+    coverContain: true,
+    summary: "This project used Python to calculate and compare scheduled operating speeds on two TTC routes, the 17 Birchmount bus and the 501 Queen streetcar, from GTFS schedule data.",
+    facts: [
+      "Python and Pandas",
+      "TTC GTFS schedule data",
+      "Matplotlib boxplots"
+    ]
+  },
+  {
+    id: "construction-ergonomics",
+    number: "08",
     published: true,
     title: "Construction Ergonomic Risk Assessment Using Motion Capture",
     context: "Toronto, Ontario",
@@ -145,7 +164,7 @@ window.ENTRIES = [
   },
   {
     id: "port-credit-go-parking",
-    number: "08",
+    number: "09",
     published: true,
     title: "Port Credit GO Parking Expansion",
     context: "Mississauga, Ontario",
@@ -163,7 +182,7 @@ window.ENTRIES = [
   },
   {
     id: "vancouver-urban-metabolism",
-    number: "09",
+    number: "10",
     published: true,
     title: "Urban Metabolism Analysis & Infrastructure Improvements — Vancouver",
     context: "Vancouver, British Columbia",
@@ -182,7 +201,7 @@ window.ENTRIES = [
   },
   {
     id: "bim-cost-estimation",
-    number: "10",
+    number: "11",
     published: true,
     title: "BIM Quantity Takeoff & Cost Estimation",
     context: "Revit · RSMeans · Excel",
@@ -201,7 +220,7 @@ window.ENTRIES = [
   },
   {
     id: "geological-modelling",
-    number: "11",
+    number: "12",
     published: true,
     title: "3D Geological Modelling & Structural Interpretation",
     context: "Visible Geology",
@@ -220,7 +239,7 @@ window.ENTRIES = [
   },
   {
     id: "scadding-court-garden",
-    number: "12",
+    number: "13",
     published: true,
     title: "Scadding Court Community Centre Agricultural Beautification",
     context: "Toronto, Ontario",

@@ -152,3 +152,6 @@ body[data-entry="steel-building"] .lightbox__stage.is-actual img { justify-self:
 /* Spacing for a heading after text, and text after a table */
 .sc-text p + h3 { margin-top: 1.75rem; }
 .st-table-wrap + .sc-text, .st-note + .sc-text { margin-top: clamp(2rem, 1.6rem + 1.25vw, 2.875rem); }
+.sc-lead + .sc-text, .sc-row + .sc-text { margin-top: clamp(2rem, 1.6rem + 1.25vw, 2.875rem); max-width: 52rem; }
+/* Generated 8:3 cover graphics: keep the whole graphic in view at every width */
+.sc-cover.sc-cover--graphic .media { aspect-ratio: 8 / 3; max-height: none; }

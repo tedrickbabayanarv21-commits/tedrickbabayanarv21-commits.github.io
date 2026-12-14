@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TTC Transit Operating Speed Analysis | Tedrick Babayanarv</title>
+  <meta name="description" content="This project used Python to calculate and compare scheduled operating speeds on two TTC routes, the 17 Birchmount bus and the 501 Queen streetcar, from GTFS schedule data.">
+  <meta name="author" content="Tedrick Babayanarv">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TTC Transit Operating Speed Analysis | Tedrick Babayanarv">
+  <meta property="og:description" content="This project used Python to calculate and compare scheduled operating speeds on two TTC routes, the 17 Birchmount bus and the 501 Queen streetcar, from GTFS schedule data.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20261214-1">
+  <link rel="stylesheet" href="../assets/css/survey-camp.css?v=20261214-2">
+  <link rel="stylesheet" href="../assets/css/steel-building.css?v=20261214-4">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+  <script src="../assets/js/site-data.js?v=20261214-2" defer></script>
+  <script src="../assets/js/main.js?v=20261214-1" defer></script>
+</head>
+<body id="top" data-root="../" data-entry="ttc-operating-speed">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html" aria-label="Tedrick Babayanarv, home">
+        <span class="brand__name">Tedrick Babayanarv</span>
+        <span class="brand__tag">Civil Engineering<span class="brand__tag-extra"> · University of Toronto</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>Menu</button>
+        <ul class="nav__list" id="nav-menu">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html" aria-current="page">Projects</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="sc">
+      <header class="sc-hero">
+        <div class="sc-wrap">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="../projects.html">Projects &amp; Experiences</a><span aria-hidden="true">/</span><span aria-current="page">Entry 07</span>
+          </nav>
+          <p class="eyebrow">Entry 07 · Transportation · Data Analysis</p>
+          <h1 class="sc-title">TTC Transit Operating Speed Analysis</h1>
+          <dl class="sc-meta">
+            <div><dt>Course</dt><dd>CME263 — Probability Theory for Civil and Mineral Engineers</dd></div>
+            <div><dt>Date</dt><dd>January 2026</dd></div>
+            <div><dt>Type</dt><dd>Individual project</dd></div>
+            <div><dt>Tools</dt><dd>Python, Pandas, NumPy, Matplotlib</dd></div>
+            <div><dt>Data</dt><dd><a href="https://open.toronto.ca/dataset/ttc-routes-and-schedules/">TTC Routes and Schedules</a>, City of Toronto Open Data</dd></div>
+          </dl>
+          <figure class="sc-cover sc-cover--graphic">
+            <div class="media" data-label="Cover image"><img src="../assets/img/projects/ttc-operating-speed/cover.png?v=1" alt="Schematic of the two TTC routes as lines of stops, with one segment between consecutive stops highlighted to show speed as distance over time" fetchpriority="high" decoding="async"></div>
+          </figure>
+        </div>
+      </header>
+
+        <section class="sc-section reveal" id="introduction">
+          <div class="sc-wrap">
+            <p class="sc-label">01 — Introduction</p>
+            <h2 class="sc-h2">About the Project</h2>
+            <div class="sc-author">
+              <p>This was a computational transportation project. I used Python to process the TTC’s General Transit Feed Specification (GTFS) schedule data and compare scheduled operating speeds on two very different routes: Route 17 Birchmount, a bus, and Route 501 Queen, a streetcar.</p>
+              <p>Working from the published timetable for the morning peak, 6:00 to 10:00 AM, I calculated a scheduled speed for every segment between consecutive stops, grouped the segments by route and direction, and compared their distributions.</p>
+              <p>The speeds are scheduled speeds, built from the timetable the TTC plans to run. They are not measured vehicle speeds, so they show how each service is planned rather than how it performed on a given day.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="data">
+          <div class="sc-wrap">
+            <p class="sc-label">02 — Data</p>
+            <h2 class="sc-h2">GTFS Schedule Data</h2>
+            <p class="sc-lead">GTFS is the standard format transit agencies use to publish their schedules. The analysis used the TTC Routes and Schedules dataset from the City of Toronto’s Open Data portal, read into Pandas data frames in a Jupyter notebook.</p>
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Files used</h3>
+                <p><strong>routes.txt:</strong> every route with its type. Streetcar routes have route type 0 and bus routes route type 3.</p>
+                <p><strong>trips.txt:</strong> each scheduled trip, its route and its headsign, which gives the direction of travel.</p>
+                <p><strong>stop_times.txt:</strong> the scheduled arrival and departure time at each stop of each trip, with the cumulative distance travelled along the route shape.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Route selection</h3>
+                <p>One bus route and one streetcar route were chosen for comparison: Route 17 Birchmount and Route 501 Queen. Night routes (300 series) and community bus routes (400 series) were avoided, since they run on different service patterns from the regular daytime network.</p>
+                <p>The comparison covers the morning peak, 6:00 to 10:00 AM, when demand on the network is highest.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="method">
+          <div class="sc-wrap">
+            <p class="sc-label">03 — Method</p>
+            <h2 class="sc-h2">Calculating Segment Speeds</h2>
+            <p class="sc-lead">The core of the project was a Python function that turns a route’s timetable into a set of segment speeds, one for each pair of consecutive stops on each trip.</p>
+            <div class="sc-text">
+              <h3>Processing steps</h3>
+              <p><strong>1. Times:</strong> scheduled times were converted to time differences rather than clock times, so trips running past midnight are handled correctly, and only departures between 6:00 and 10:00 AM were kept.</p>
+              <p><strong>2. Trips:</strong> all trips on the chosen route were found in trips.txt and their stop times pulled from stop_times.txt, sorted by trip and stop sequence.</p>
+              <p><strong>3. Segments:</strong> within each trip, the change in scheduled departure time (Δt, in hours) and the change in cumulative distance (Δd, in kilometres) were calculated between each stop and the one before it.</p>
+              <p><strong>4. Speed:</strong> the scheduled operating speed of each segment was found as Δd / Δt, in km/h.</p>
+              <p><strong>5. Direction:</strong> each segment was tagged with its direction of travel, taken from the trip headsign, and with its route.</p>
+              <p><strong>6. Cleaning:</strong> segments without a valid speed, such as the first stop of each trip, which has no previous stop, were removed before the results were combined.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="results">
+          <div class="sc-wrap">
+            <p class="sc-label">04 — Results</p>
+            <h2 class="sc-h2">Speed Distributions</h2>
+            <p class="sc-lead">The bus and streetcar segments were combined and split into four groups, one for each direction of each route, then compared with boxplots of scheduled segment speed.</p>
+            <div class="sc-row">
+              <figure class="sc-fig"><div class="media media--contain" data-label="Notebook output"><img src="../assets/img/projects/ttc-operating-speed/speed-boxplot.png" alt="Boxplots of scheduled segment speed in km/h for Route 17 northbound and southbound and Route 501 eastbound and westbound, with the Route 17 boxes sitting higher than the Route 501 boxes" loading="lazy" decoding="async"></div><figcaption>Scheduled segment speeds by route and direction, 6:00–10:00 AM.</figcaption></figure>
+              <div class="sc-text">
+                <h3>What the boxplots show</h3>
+                <p><strong>Bus faster than streetcar:</strong> Route 17 Birchmount had higher median scheduled speeds than Route 501 Queen in both directions. The middle half of the Route 17 segments sits above the middle half of the Route 501 segments, with no overlap between the boxes.</p>
+                <p><strong>Direction:</strong> each route showed a small difference between its two directions, with northbound slightly higher than southbound on Route 17, and eastbound slightly higher than westbound on Route 501.</p>
+                <p><strong>Outliers:</strong> only Route 17 had high-speed outliers, which mark individual segments scheduled to run much faster than the rest of the route.</p>
+              </div>
+            </div>
+            <div class="sc-text">
+              <h3>Interpretation</h3>
+              <p>The gap points to the different conditions each service is scheduled around. Route 501 runs along Queen Street through downtown in mixed traffic with closely spaced stops, while Route 17 runs on an arterial road, where buses can be scheduled to cover more distance between stops. Because the speeds come from the timetable, these are the conditions the schedule allows for, not delays observed on the street.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="applications">
+          <div class="sc-wrap">
+            <p class="sc-label">05 — Applications</p>
+            <h2 class="sc-h2">Engineering Applications</h2>
+
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Where this is useful</h3>
+                <p><strong>Transit priority:</strong> segments with low scheduled speeds show where a route is planned to move slowly, which helps screen for measures such as signal priority, stop consolidation or dedicated lanes.</p>
+                <p><strong>Service comparison:</strong> the same function runs on any route in the GTFS feed, so bus and streetcar corridors can be compared on a consistent basis.</p>
+                <p><strong>Baseline for observed data:</strong> scheduled speeds give a planned baseline that real vehicle-location data can later be checked against.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Limitations</h3>
+                <p>Scheduled speeds describe the timetable, not real operation. They do not capture traffic delays, dwell times or bunching on a given day.</p>
+                <p>Every segment counts equally in the boxplots whatever its length, so short segments between closely spaced stops carry as much weight as long ones.</p>
+                <p>The analysis covers only the morning peak, so it does not show how scheduled speeds change across the day.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="skills">
+          <div class="sc-wrap">
+            <p class="sc-label">06 — Skills</p>
+            <h2 class="sc-h2">Skills Demonstrated</h2>
+
+            <div class="sc-skills">
+              <div><h3>Programming</h3><ul><li>Python and Jupyter</li><li>Pandas data processing</li><li>Reusable analysis functions</li></ul></div>
+              <div><h3>Data analysis</h3><ul><li>GTFS schedule data</li><li>Data cleaning and filtering</li><li>Distribution comparison</li></ul></div>
+              <div><h3>Transportation</h3><ul><li>Transit operating speed</li><li>Bus and streetcar service</li><li>Data visualization with Matplotlib</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+      <nav class="entry-nav" aria-label="Portfolio entries" data-entry-nav></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="grid site-footer__top">
+        <div class="site-footer__cta">
+          <p class="label">Get in touch</p>
+          <a class="footer-email" href="../contact.html" data-site="email">Email address</a>
+        </div>
+        <nav class="site-footer__links" aria-label="Footer">
+          <a href="../projects.html">Projects &amp; Experiences</a>
+          <a href="../about.html">About</a>
+          <a href="../resume.html">Resume</a>
+          <a href="../contact.html" data-site="linkedin">LinkedIn ↗</a>
+        </nav>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© <span data-year>2026</span> Tedrick Babayanarv</span>
+        <span>Civil Engineering · University of Toronto</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
