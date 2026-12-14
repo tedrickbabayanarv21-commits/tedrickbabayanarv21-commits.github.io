@@ -143,3 +143,8 @@ body[data-entry="steel-building"] .lightbox__stage.is-actual img { justify-self:
 .st-wide .media { aspect-ratio: 897 / 225; width: 100%; max-height: none; background: var(--surface); border: 1px solid var(--line); }
 .st-wide .media--contain img { padding: 0.5rem 1rem; }
 .st-strip--3 .sc-thumb .media { max-height: 300px; }
+
+/* Five-image sequence (motion-capture snapshots) */
+.st-strip--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.st-strip--5 .sc-thumb .media { aspect-ratio: 1 / 1; }
+@media (max-width: 760px) { .st-strip--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

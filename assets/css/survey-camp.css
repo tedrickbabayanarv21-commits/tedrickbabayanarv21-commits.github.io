@@ -184,7 +184,8 @@
 
 /* Responsive ------------------------------------------------------------ */
 @media (min-width: 900px) {
-  .sc-title { white-space: nowrap; }   /* keep the title on one line on desktop */
+  body[data-entry="survey-camp"] .sc-title,
+  body[data-entry="steel-building"] .sc-title { white-space: nowrap; }   /* keep these short titles on one line on desktop */
 }
 @media (max-width: 960px) {
   .sc-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -213,3 +214,7 @@ body[data-entry="survey-camp"] .lightbox__stage {
 }
 body[data-entry="survey-camp"] .lightbox__stage img { justify-self: center; align-self: center; }
 body[data-entry="survey-camp"] .lightbox__stage.is-actual img { justify-self: start; align-self: start; }
+
+/* Longer project titles wrap onto balanced lines */
+.sc-title { text-wrap: balance; max-width: 22ch; }
+body[data-entry="survey-camp"] .sc-title, body[data-entry="steel-building"] .sc-title { max-width: none; }

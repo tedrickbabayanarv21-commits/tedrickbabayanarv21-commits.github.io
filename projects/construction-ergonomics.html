@@ -15,7 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/main.css?v=20261214-1">
-  <link rel="stylesheet" href="../assets/css/survey-camp.css?v=20261206-7">
+  <link rel="stylesheet" href="../assets/css/survey-camp.css?v=20261214-2">
+  <link rel="stylesheet" href="../assets/css/steel-building.css?v=20261214-2">
   <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
   <script src="../assets/js/site-data.js?v=20261206-7" defer></script>
   <script src="../assets/js/main.js?v=20261214-1" defer></script>
@@ -52,10 +53,11 @@
           <p class="eyebrow">Entry 07 · Construction Safety · Team Project</p>
           <h1 class="sc-title">Construction Ergonomic Risk Assessment Using Motion Capture</h1>
           <dl class="sc-meta">
+            <div><dt>Course</dt><dd>CIV280 — Management of Construction</dd></div>
             <div><dt>Date</dt><dd>December 2025</dd></div>
-            <div><dt>Location</dt><dd>Toronto, Ontario</dd></div>
-            <div><dt>Type</dt><dd>Construction Safety · Team Project</dd></div>
-            <div><dt>Software</dt><dd>Rokoko Motion Capture, REBA</dd></div>
+            <div><dt>Team</dt><dd>Group of four</dd></div>
+            <div><dt>Software</dt><dd>Rokoko · Blender · Python</dd></div>
+            <div><dt>Method</dt><dd>REBA</dd></div>
           </dl>
           <figure class="sc-cover">
             <div class="media media--contain" data-label="Cover image"><img src="../assets/img/projects/construction-ergonomics/cover.png" alt="Motion-capture figures showing a forward-bending lifting posture and an upright neutral posture" fetchpriority="high" decoding="async"></div>
@@ -70,6 +72,94 @@
             <div class="sc-author">
               <p>This project focused on evaluating ergonomic risk in construction work using motion-capture data and the Rapid Entire Body Assessment (REBA) method.</p>
               <p>After reviewing construction safety trends and identifying high-risk activities, our team selected manual lifting and material handling for detailed analysis because of the strain it can place on the lower back, shoulders, and other joints during repeated bending, lifting, and twisting movements.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="hazards">
+          <div class="sc-wrap">
+            <p class="sc-label">02 — Hazards</p>
+            <h2 class="sc-h2">Safety Data and Task Selection</h2>
+            <p class="sc-lead">The project started from injury statistics to pick a task worth analysing.</p>
+            <div class="st-table-wrap"><table class="st-table"><caption>Construction safety, United States, 2013 vs 2023 (BLS)</caption><thead><tr><th scope="col">Measure</th><th scope="col">2013</th><th scope="col">2023</th><th scope="col">Change</th></tr></thead><tbody><tr><td>Non-fatal injury rate per 100 workers</td><td>3.8</td><td>2.3</td><td>−39.5%</td></tr><tr><td>Construction fatalities</td><td>828</td><td>1,075</td><td>+23.0%</td></tr></tbody></table></div>
+            <p class="st-note">In 2023 construction’s non-fatal rate (2.3) was below agriculture (4.2), retail (3.1) and manufacturing (2.8), but construction still had more workplace deaths than any other sector.</p>
+            <div class="sc-author">
+              <p>Musculoskeletal strain makes up roughly a third of construction injuries that lead to time off work. Three high-risk activities were identified: manual lifting and material handling, ground-level work with bending and kneeling, and overhead drilling. Manual lifting was chosen for analysis because it combines heavy loads with forward bending and twisting and is a leading cause of lower-back injuries.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="mocap">
+          <div class="sc-wrap">
+            <p class="sc-label">03 — Motion Capture</p>
+            <h2 class="sc-h2">From Video to Joint Angles</h2>
+            <p class="sc-lead">A lift with untrained form was recorded and converted into joint-angle data for every frame.</p>
+            <div class="sc-records">
+              <div class="sc-strip st-strip--5">
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/construction-ergonomics/mocap-1-upright.jpg" alt="Motion-capture figure standing upright" loading="lazy" decoding="async"></div><figcaption>1. Standing upright</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/construction-ergonomics/mocap-2-bend.jpg" alt="Motion-capture figure bent fully forward to pick up the object" loading="lazy" decoding="async"></div><figcaption>2. Bending forward to lift</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/construction-ergonomics/mocap-3-extend.jpg" alt="Motion-capture figure straightening up with the object" loading="lazy" decoding="async"></div><figcaption>3. Extending upward</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/construction-ergonomics/mocap-4-lifted.jpg" alt="Motion-capture figure fully upright holding the object" loading="lazy" decoding="async"></div><figcaption>4. Object in hands</figcaption></figure>
+              <figure class="sc-thumb"><div class="media media--contain" data-label="Figure"><img src="../assets/img/projects/construction-ergonomics/mocap-5-twist.jpg" alt="Motion-capture figure twisting and raising the object to shoulder height" loading="lazy" decoding="async"></div><figcaption>5. Twisting to shoulder height</figcaption></figure>
+              </div>
+            </div>
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Workflow</h3>
+                <p>The video was processed in Rokoko Motion Capture into a 3D animation and trimmed to the full motion. In Blender, a Python script read the animation and exported the position of each body segment for every frame. A second Python script turned those positions into joint angles in a spreadsheet, which became the input for the REBA assessment.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Limitations</h3>
+                <p>The animation comes from a 2D video, so lighting, clothing and background affect accuracy; the model in the first frame is visibly tilted even though the subject stood straight. The frame rate can miss fast movements, and the simulated load was lighter and simpler than real materials. Since REBA is sensitive to small angle changes, these errors can shift the score.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="reba">
+          <div class="sc-wrap">
+            <p class="sc-label">04 — REBA</p>
+            <h2 class="sc-h2">Ergonomic Risk Assessment</h2>
+            <p class="sc-lead">Two frames from the joint-angle data were scored with the Rapid Entire Body Assessment: an upright neutral posture and the moment of maximum trunk flexion.</p>
+            <div class="st-table-wrap"><table class="st-table"><caption>REBA scoring: neutral posture (frame 2) vs high-strain posture (frame 63)</caption><thead><tr><th scope="col">Component</th><th scope="col">Neutral · frame 2</th><th scope="col">High-strain · frame 63</th></tr></thead><tbody><tr><td>Neck</td><td>1</td><td>1</td></tr><tr><td>Trunk</td><td>1 · 0° flexion</td><td>4 · more than 60° flexion</td></tr><tr><td>Legs</td><td>2</td><td>3 · deep, asymmetric bend</td></tr><tr><td>Posture score A</td><td>2</td><td>6</td></tr><tr><td>Load</td><td>0 · no load</td><td>+2 · 25 kg</td></tr><tr><td>Upper arm</td><td>1</td><td>2</td></tr><tr><td>Lower arm</td><td>2</td><td>2</td></tr><tr><td>Wrist</td><td>1</td><td>2</td></tr><tr><td>Posture score B</td><td>1</td><td>3</td></tr><tr><td>Coupling</td><td>0 · no object</td><td>+1 · fair grip</td></tr><tr class="is-governing"><td>Final REBA score</td><td><strong>1</strong> · negligible risk</td><td><strong>9</strong> · high risk</td></tr></tbody></table></div>
+            <div class="sc-author">
+              <p>Trunk flexion was the biggest driver: its score went from 1 to 4 once the trunk passed 60° of forward bend. The 25 kg load added 2 more, and the legs, wrists and upper arms each rose by one as the body worked to control the object. The arms changed only moderately, so the jump from 1 to 9 came mostly from trunk angle and load, which shows how heavily REBA penalizes deep forward bending.</p>
+              <p>Repeated over days or years, the high-strain posture raises the risk of lower-back disorders, disc damage, knee overload and shoulder and forearm overuse injuries. Twisting, poor grip or faster, repetitive lifting would push the score higher still.</p>
+            </div>
+            <div class="sc-author">
+              <p class="sc-subhead">My contribution</p>
+              <p>I wrote the REBA analysis and recommendations (Section 3 of the report) and edited the Python code used to extract the joint angles from the motion-capture animation.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="recommendations">
+          <div class="sc-wrap">
+            <p class="sc-label">05 — Recommendations</p>
+            <h2 class="sc-h2">Making the Lift Safer</h2>
+            <p class="sc-lead">Both recommendations target trunk flexion, the largest contributor to the score.</p>
+            <div class="st-pair st-split">
+              <div class="sc-text">
+                <h3>Technology-based</h3>
+                <p>Use camera-based posture detection or wearable sensors to flag trunk flexion beyond 30° and unsafe arm and wrist angles, giving workers real-time feedback during training or before a task.</p>
+              </div>
+              <div class="sc-text">
+                <h3>Work practice and design</h3>
+                <p>Store materials at waist height to avoid deep bending, keep loads close to the body, pivot with the feet instead of twisting the trunk, and team-lift loads over about 20–25 kg. Bringing trunk flexion down from over 60° to around 20–30° lowers the trunk score and the overall REBA score.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-section reveal" id="skills">
+          <div class="sc-wrap">
+            <p class="sc-label">06 — Skills</p>
+            <h2 class="sc-h2">Skills Demonstrated</h2>
+
+            <div class="sc-skills">
+              <div><h3>Construction Safety</h3><ul><li>Injury data analysis</li><li>Ergonomic hazard identification</li><li>REBA risk assessment</li></ul></div>
+              <div><h3>Technical Tools</h3><ul><li>Rokoko Motion Capture</li><li>Blender</li><li>Python data processing</li></ul></div>
+              <div><h3>Professional Practice</h3><ul><li>Team project</li><li>Evidence-based recommendations</li><li>Technical report writing</li></ul></div>
             </div>
           </div>
         </section>

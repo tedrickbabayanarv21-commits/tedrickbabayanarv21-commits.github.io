@@ -114,7 +114,7 @@ window.ENTRIES = [
     year: "February 2026",
     type: "Water Resources · GIS Analysis",
     url: "projects/kledo-creek-watershed.html",
-    cover: "assets/img/projects/kledo-creek-watershed/cover.png",
+    cover: "assets/img/projects/kledo-creek-watershed/map-flow-direction.jpg",
     coverAlt: "Flow-direction raster of the Kledo Creek area with the delineated watershed boundary",
     coverContain: true,
     summary: "This project focused on delineating the Kledo Creek watershed in northern British Columbia using digital elevation data and ArcGIS Pro.",
