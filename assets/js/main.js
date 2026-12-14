@@ -207,7 +207,7 @@
       var hint = doc.createElement("span");
       hint.className = "zoom-hint";
       hint.setAttribute("aria-hidden", "true");
-      hint.textContent = "Expand";
+      hint.textContent = window.matchMedia && window.matchMedia("(hover: none)").matches ? "Tap to enlarge" : "Click to enlarge";
       frame.appendChild(hint);
     }
     frame.addEventListener("click", function () { openLightbox(frame); });
