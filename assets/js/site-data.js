@@ -255,5 +255,24 @@ window.ENTRIES = [
       "Design sketches",
       "Stakeholder research"
     ]
+  },
+  {
+    id: "bahen-courtyard-food",
+    number: "14",
+    published: true,
+    title: "Bahen Courtyard Sustainable Food Access",
+    context: "Toronto, Ontario",
+    year: "November 2024",
+    type: "Community Design · Team Project",
+    url: "projects/bahen-courtyard-food.html",
+    cover: "assets/img/projects/bahen-courtyard-food/cover.jpg",
+    coverAlt: "The Bahen Centre courtyard with paving, benches and trees between the surrounding buildings",
+    coverContain: false,
+    summary: "A conceptual design for the University of Toronto Sustainability Office to bring sustainable, accessible food back to the Bahen Centre courtyard after its food outlet closed.",
+    facts: [
+      "Idea generation",
+      "Design selection",
+      "Pugh method"
+    ]
   }
 ];
