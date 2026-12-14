@@ -93,7 +93,7 @@ window.ENTRIES = [
     title: "Spatial Precipitation Analysis",
     context: "Toronto, Ontario",
     year: "March 2026",
-    type: "Water Resources · GIS Analysis",
+    type: "Water Resources · Individual Project",
     url: "projects/toronto-precipitation.html",
     cover: "assets/img/projects/toronto-precipitation/cover.png",
     coverAlt: "Maps of Toronto showing an IDW precipitation surface and Thiessen polygons around the rain gauges",
